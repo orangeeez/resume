@@ -1,0 +1,238 @@
+{
+  "basics": {
+    "label": "Technical Leader | Creatio, C#/.NET, Full-stack",
+    "website": "https://github.com/orangeeez",
+    "phone": "+38 (091) 30-44-777",
+    "email": "andrewryzhkov@outlook.com",
+    "other": [
+      "orangeeez27.05.93@gmail.com"
+    ],
+    "name": "Andrew Ryzhkov",
+    "summary": "Technical leader with 10+ years in software engineering. Since 2020 at <strong>Creatio</strong>: delivered enterprise CRM/BPM solutions for banking, payments, fintech, retail and property management customers, and since 2025 lead a solution development team as <strong>Technical Leader</strong>. Before that, 5 years at the Cyber Security Center of the Ministry of Defence of Ukraine. Strengths: <strong>Creatio</strong> platform, <strong>C#/.NET</strong>, <strong>Angular</strong>, SQL, CI/CD, solution architecture and AI-assisted development.",
+    "picture": "https://1drv.ms/u/s!ApXwf6UyDzJahzBV2sOUDGviRlHE",
+    "profiles": [
+      {
+        "network": "GitHub",
+        "username": "orangeeez",
+        "url": "https://github.com/orangeeez"
+      }
+    ]
+  },
+  "work": [
+    {
+      "company": "Creatio",
+      "website": "https://www.creatio.com/",
+      "position": "Technical Leader, Solution Development",
+      "startDate": "2025-03",
+      "summary": "Lead a team of business solutions developers in the Solution Development unit, act as the escalation point and technical advisor for partners and customers on complex Creatio implementations, and drive engineering process improvements.",
+      "highlights": [
+        "Lead the team's day-to-day engineering: stand-ups, sprint planning, regular 1:1s and mentoring of developers; align with other tech leads in regular syncs.",
+        "Provide expert and architecture advisory on partner and customer requests across Europe, the Middle East, Asia and North America: target architecture for on-premise Creatio, **MS SQL to PostgreSQL** migrations, on-premise to cloud consolidation reviews, **CI/CD for Creatio on Kubernetes** with GitLab, and technical validation of delivery approaches.",
+        "Continued delivery for a banking customer's application maintenance and support (Lebanon).",
+        "Own the development lifecycle of the company's internal Creatio instance: platform upgrades, deployment procedure, Freedom UI customizations, business processes and KPI dashboards.",
+        "Drive **AI-assisted development** in the team: built the team's Claude Code plugin marketplace, contributed to an AI project-estimation plugin and promoted project knowledge-base sharing; certified in **Creatio.ai** (2026).",
+        "Improved internal processes: release process, sprint planning, team analytics dashboards and knowledge sharing."
+      ]
+    },
+    {
+      "company": "Creatio (former Terrasoft)",
+      "website": "https://www.creatio.com/",
+      "position": "Business Solutions Developer",
+      "startDate": "2020-03",
+      "endDate": "2025-02",
+      "summary": "Full-stack developer on Creatio CRM/BPM implementation projects for enterprise customers in banking, payments, fintech, retail, property management and animal health across the Middle East and Europe.",
+      "highlights": [
+        "Developed and implemented business logic as a full-stack developer (ExtJS/jQuery/C#/NET Core) on Creatio projects.",
+        "Banking CRM for a bank in **Lebanon**: implementation and the following application maintenance and support phase (2020-2025).",
+        "CRM for the national **payments** operator of **Saudi Arabia** (2020-2022).",
+        "CRM for an international **fintech/brokerage** company (2020-2023).",
+        "Phase 1 implementation for a **property management** company in the **UK** (2023-2024).",
+        "Support and development for a **retail** chain in the **Netherlands** and an **animal health** company in **France**; discovery phase for a bank in Romania (2023).",
+        "Managed GitLab server and CI/CD automation."
+      ]
+    },
+    {
+      "company": "Cyber Security Center, Ministry of Defence",
+      "website": "http://www.mil.gov.ua/ukbs/",
+      "position": "Cybersecurity senior officer of information systems",
+      "startDate": "2015-02",
+      "endDate": "2020-02",
+      "summary": "I was responsible for integration between SIEM systems and Cyber Security Center API (which was developed by me). I was providing full CI/CD support for solutions including Docker technologies",
+      "highlights": [
+        "Was a part of team which is developed **SIP Server** implementation for secure networks in MoD and using nowadays.",
+        "Developed and implemented **Cyber Security Center API** based on Angular & NET Core stack for structuring and centralized management.",
+        "Was responsible for continuous integration & development of **Cyber Security Center API** and providing **Docker** support",
+        "Managed GitLab server & CI/CD automation in Cyber Security Center overall",
+        "Participated in international exercises (Ambermist 2019, Vilnius, Lithuania. CWIX 2018, Bydgoszcz, Poland).",
+        "Graduated from Naval Postgraduate School, Monterey, CA, USA. Curriculum: 257."
+      ]
+    }
+  ],
+  "education": [
+    {
+      "institution": "Military Institute of Telecommunications and Informatization the name of Heroes of Kruty (former KPI)",
+      "gpa": "B",
+      "courses": [
+        "Data Algorithms",
+        "Optimization",
+        "C",
+        "C++",
+        "Java",
+        "HTTP",
+        "TCP/IP",
+        "Javascript"
+      ],
+      "startDate": "2010-09",
+      "endDate": "2015-02"
+    },
+    {
+      "institution": "Naval Postgraduate School, Monterey, CA, USA",
+      "gpa": "B",
+      "courses": [
+        "Secure Management of Systems",
+        "Network Security",
+        "Network Vulnerability and Risk Mitigation",
+        "Introduction to Computer Security",
+        "Network Traffic Analysis",
+        "Computer Forensics"
+      ],
+      "startDate": "2018-06",
+      "endDate": "2019-06"
+    },
+    {
+      "institution": "NATO SCHOOL, Oberammergau, Germany",
+      "gpa": "B",
+      "courses": [
+        "Vulnerability assessment",
+        "Risk mitigation"
+      ],
+      "startDate": "2016-04",
+      "endDate": "2016-06"
+    }
+  ],
+  "skills": [
+    {
+      "name": "Creatio Platform",
+      "level": "advanced",
+      "keywords": [
+        "Freedom UI",
+        "Classic UI (ExtJS)",
+        "Business processes (BPMN)",
+        "Creatio.ai",
+        "Packages & SDLC",
+        "Integrations",
+        "Performance troubleshooting"
+      ]
+    },
+    {
+      "name": "Leadership",
+      "level": "advanced",
+      "keywords": [
+        "Team leadership",
+        "Mentoring",
+        "Sprint planning",
+        "Technical advisory",
+        "Solution architecture",
+        "Estimation"
+      ]
+    },
+    {
+      "name": "Web Development",
+      "level": "advanced",
+      "keywords": [
+        "C#",
+        "NET Core",
+        "Angular",
+        "JS/ES6+",
+        "HTML5",
+        "CSS/SCSS",
+        "REST API",
+        "PWA"
+      ]
+    },
+    {
+      "name": "DevOps & Data",
+      "level": "intermediate",
+      "keywords": [
+        "GitLab CI",
+        "Docker, compose, swarm",
+        "Kubernetes",
+        "CI/CD",
+        "Microsoft SQL Server",
+        "PostgreSQL",
+        "Oracle DB",
+        "IIS"
+      ]
+    },
+    {
+      "name": "Cybersecurity",
+      "level": "intermediate",
+      "keywords": [
+        "Fundamentals of TCP/IP-based networking",
+        "Packet-level traffic analysis",
+        "Traffic filtering types and methodology"
+      ]
+    },
+    {
+      "name": "AI-assisted development",
+      "level": "intermediate",
+      "keywords": [
+        "Claude Code",
+        "Plugins & skills",
+        "Creatio.ai"
+      ]
+    }
+  ],
+  "awards": [
+    {
+      "flavor": "certificate",
+      "url": "https://academy.creatio.com/",
+      "title": "Creatio.ai Certification",
+      "date": "2026-04",
+      "awarder": "Creatio Academy",
+      "summary": "Certified in Creatio.ai, the AI layer of the Creatio platform (score 92%)."
+    },
+    {
+      "flavor": "certificate",
+      "url": "https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/",
+      "title": "Certified Ethical Hacker",
+      "date": "2018",
+      "awarder": "EC Council",
+      "summary": "A Certified Ethical Hacker is a skilled professional who understands and knows how to look for weaknesses and vulnerabilities in target systems and uses the same knowledge and tools as a malicious hacker, but in a lawful and legitimate manner"
+    }
+  ],
+  "interests": [
+    {
+      "name": "Soccer",
+      "summary": "Passionate soccer fan, especially Messi's talent",
+      "keywords": [
+        "Barcelona",
+        "FC",
+        "La Liga"
+      ]
+    },
+    {
+      "name": "Traveler",
+      "summary": "Live with no excuses and travel with no regrets.",
+      "keywords": [
+        "Travelocity",
+        "Vacation",
+        "Trip"
+      ]
+    }
+  ],
+  "languages": [
+    {
+      "language": "English",
+      "level": "advanced"
+    },
+    {
+      "language": "Russian",
+      "level": "native"
+    },
+    {
+      "language": "Ukrainian",
+      "level": "native"
+    }
+  ]
+}

@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="uk">
+    
+    <head>
+        <meta charset="utf-8">
+        <title>Андрій Рижков</title>
+        <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic'
+        rel='stylesheet' type='text/css'>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+        <style>
+            * {
+              box-sizing: border-box;
+            }
+            
+            main {
+              display: block;
+            }
+            
+            body {
+              font-size: 15px;
+              color: #333;
+              line-height: 1.42857143;
+              background-color: #F0F0F0;
+              margin: 0;
+              padding: 0;
+              font-family: 'Open Sans', 'Helvetica Neue', 'Helvetica', 'Segoe UI', 'Calibri', 'sans-serif';
+            }
+            
+            /* Typical page borders are awkward when rendered to PDF. */
+            body.pdf {
+              background-color: #FFFFFF;
+            }
+            
+            /* Adobe or wkhtmltopdf has issues with the <main> tag, so we use <div> for
+            the PDF case, <main> for the HTML case, and style both via an ID. */
+            #main {
+              background-color: #FFF;
+              margin: 10px;
+              padding: 10px;
+              border: 1px solid #E6E6E6;
+            }
+            
+            body.pdf > #main {
+              border: none;
+            }
+            
+            #container > header {
+              padding-top: 6em;
+              padding-bottom: 1em;
+            }
+            
+            body.pdf #container > header {
+              padding: 0;
+            }
+            
+            #main > #container > section {
+              margin-left: 150px;
+              position: relative;
+              display: block;
+            }
+            
+            section > div {
+              margin-bottom: 60px;
+            }
+            
+            span.fa
+            {
+              font-size: 56px;
+              position: absolute;
+              top: 37px;
+              transform: translateY(-50%);
+              left: -100px;
+              color: #1a4367;
+            }
+            
+            hr {
+              margin-top: 20px;
+              margin-bottom: 20px;
+              border: 0;
+              border-top: 1px solid #EEE;
+            }
+            
+            .tenure, .keywords {
+              font-size: 75%;
+            }
+            
+            h1 {
+              margin: 0;
+              font-size: 46px;
+              display: inline-block;
+            }
+            
+            h2 {
+              font-size: 30px;
+              color: #4376a2;
+              text-transform: uppercase;
+              font-weight: normal;
+              padding-top: 20px;
+              margin-bottom: 60px;
+            }
+            
+            h3 {
+              margin-bottom: 0;
+              font-size: 18px;
+            }
+            
+            a, a:visited {
+              color: #428BCA;
+              text-decoration: none;
+              font-weight: bold;
+            }
+            
+            a:hover {
+              text-decoration: underline;
+            }
+            
+            .defunct {
+              color: #989898;
+              font-weight: bold;
+            }
+            
+            #summary {
+              font-size: 150%;
+              margin-left: 0;
+              padding: 20px 0;
+            }
+            
+            #summary > p > strong {
+              font-size: 1.25em;
+            }
+            
+            #contact {
+              float: right;
+            }
+            
+            #summary > header > .fa-info {
+              font-size: 70px;
+              letter-spacing: 5px;
+              text-transform: uppercase;
+              font-weight: normal;
+              top: 50%;
+              left: -85px;
+              transform: translateY(-50%);
+            }
+            
+            #summary h2 {
+              display: none;
+            }
+            
+            
+            .label-keyword {
+              display: inline-block;
+              background: #e8f4ff;
+              color: black;
+              font-size: 0.9em;
+              padding: 5px;
+              border: 1px solid #357ebd;
+              border-radius: 5px;
+              margin-top: 2px;
+              font-weight: bold;
+              text-align: center;
+            }
+            
+            .notes {
+              font-size: 10px;
+              display: block;
+              font-weight: normal;
+              text-transform: uppercase;
+            }
+            
+            .card-skills {
+                position: relative;
+            }
+            .card-nested {
+                min-height: 0;
+                margin-bottom: 10px;
+                border-width: 1px 0 0 0;
+            }
+            .card {
+                background: #FFF;
+                border-radius: 3px;
+                padding: 10px;
+            }
+            
+            .skill-level {
+              border-radius: 3px;
+              position: absolute;
+              top: 10px;
+              bottom: 10px;
+              left: 0;
+              width: 10px;
+              box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.5);
+            }
+            .skill-level .skill-progress {
+              position: absolute;
+              border-radius: 3px;
+              bottom: 0;
+              width: 100%;
+              -webkit-transition: height 1s ease;
+            }
+            .skill-level .skill-progress.beginner {
+              height: 50%;
+              background: #e74c3c;
+            }
+            .skill-level .skill-progress.intermediate {
+              height: 70%;
+              background: #f1c40f;
+            }
+            .skill-level .skill-progress.advanced {
+              height: 80%;
+              background: #428bca;
+            }
+            .skill-level .skill-progress.master {
+              height: 95%;
+              background: #5cb85c;
+            }
+            .skill-info {
+              margin-left: 10px;
+            }
+            @media (max-width: 480px) {
+              .skill-info {
+                margin-left: 20px;
+              }
+            }
+            .skill-info > strong {
+              font-weight: 400;
+              font-size: 24px;
+              color: #1d1d1d;
+              line-height: 24px;
+            }
+            
+            .list-unstyled {
+              padding-left: 0;
+              list-style: none;
+            }
+            
+            .card-skills {
+              position: relative;
+            }
+            
+            .space-top {
+                margin-top: 5px;
+            }
+            
+            #container {
+              max-width: 800px;
+              margin: 0 auto;
+            }
+            
+            #elevator-pitch {
+              text-align: center;
+              font-size: 24px;
+              color: #BFC1C3;
+              text-transform: uppercase;
+              font-weight: normal;
+            }
+            
+            .res-label {
+              font-style: italic;
+            }
+        </style>
+    <style>
+      @page { size: A4; margin: 12mm 0; }
+      html { zoom: 0.75; }
+      #main > #container > section > header { position: relative; break-inside: avoid; break-after: avoid; }
+      #main > #container > section#summary > header { position: static; }
+      section > div { break-inside: avoid; }
+      hr { break-after: avoid; }
+    </style>
+    </head>
+    
+    <body class="pdf">
+        <main id="main">
+            <div id="container">
+                <header>
+                     <h1>Андрій Рижков</h1>
+                    <div id="contact">
+                        <div class="email"><a href="mailto:andrewryzhkov@outlook.com">andrewryzhkov@outlook.com</a>
+                        </div>
+                        <div class="phone">+38 (091) 30-44-777</div>
+                        <div class="website"><a href="https://github.com/orangeeez">https://github.com/orangeeez</a>
+                        </div>
+                    </div>
+                </header>
+                <hr>
+                <section id="summary">
+                    <header> <span class="fa fa-lg fa-info"></span> 
+                         <h2>Про мене</h2>
+
+                    </header>Технічний лідер із понад 10 роками досвіду в розробці програмного забезпечення.
+                    З 2020 року в <strong>Creatio</strong>: впроваджував корпоративні CRM/BPM-рішення
+                    для клієнтів із банківської сфери, платіжних систем, фінтеху, роздрібної
+                    торгівлі та управління нерухомістю, а з 2025 року очолюю команду розробки
+                    рішень як <strong>технічний лідер</strong>. До цього — 5 років у Центрі
+                    кібербезпеки Міністерства оборони України. Сильні сторони: платформа <strong>Creatio</strong>, <strong>C#/.NET</strong>, <strong>Angular</strong>,
+                    SQL, CI/CD, архітектура рішень та розробка з використанням ШІ.</section>
+                <hr>
+                <section id="skills">
+                    <header>
+                         <h2>Навички</h2>
+                    </header> <span class="fa fa-lg fa-code"></span>
+                    <ul class="list-unstyled">
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="просунутий" data-placement="left">
+                                <div class="skill-progress advanced"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Платформа Creatio</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Freedom UI</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Classic UI (ExtJS)</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Бізнес-процеси (BPMN)</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Creatio.ai</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Пакети та SDLC</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Інтеграції</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Діагностика продуктивності</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="просунутий" data-placement="left">
+                                <div class="skill-progress advanced"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Лідерство</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Керівництво командою</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Менторинг</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Планування спринтів</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Технічний консалтинг</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Архітектура рішень</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Оцінка проєктів</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="просунутий" data-placement="left">
+                                <div class="skill-progress advanced"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Веб-розробка</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">C#</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">NET Core</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Angular</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">JS/ES6+</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">HTML5</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">CSS/SCSS</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">REST API</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">PWA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="середній" data-placement="left">
+                                <div class="skill-progress intermediate"></div>
+                            </div>
+                            <div class="skill-info"> <strong>DevOps і дані</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">GitLab CI</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Docker, compose, swarm</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Kubernetes</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">CI/CD</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Microsoft SQL Server</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">PostgreSQL</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Oracle DB</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">IIS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="середній" data-placement="left">
+                                <div class="skill-progress intermediate"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Кібербезпека</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Основи мереж на базі TCP/IP</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Аналіз трафіку на рівні пакетів</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Типи та методологія фільтрації трафіку</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="середній" data-placement="left">
+                                <div class="skill-progress intermediate"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Розробка з використанням ШІ</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Claude Code</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Плагіни та скіли</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Creatio.ai</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                <hr>
+                <section id="employment">
+                    <header> <span class="fa fa-lg fa-building"></span> 
+                         <h2>Досвід роботи</h2>
+
+                    </header>
+                    <div>
+                         <h3><em>Технічний лідер, Solution Development</em>,
+
+    <a href="https://www.creatio.com/">Creatio</a>
+
+    </h3> <span class="tenure">2025-03 — дотепер</span>| <span class="keywords">Creatio Freedom UI C# NET PostgreSQL MS SQL GitLab CI/CD Kubernetes Архітектура рішень Лідерство в команді Розробка з ШІ </span>
+                        <p>
+                            <p>Керую командою розробників бізнес-рішень у підрозділі Solution Development,
+                                є точкою ескалації та технічним радником для партнерів і клієнтів у складних
+                                впровадженнях Creatio, а також вдосконалюю інженерні процеси.</p>
+                        </p>
+                        <ul>
+                            <li>Організовую щоденну інженерну роботу команди: стендапи, планування спринтів,
+                                регулярні 1:1 та менторинг розробників; узгоджую роботу з іншими технічними
+                                лідерами на регулярних синках.</li>
+                            <li>Надаю експертні та архітектурні консультації за запитами партнерів і клієнтів
+                                у Європі, на Близькому Сході, в Азії та Північній Америці: цільова архітектура
+                                on-premise Creatio, <strong>міграція з MS SQL на PostgreSQL</strong>, ревʼю
+                                консолідації on-premise у хмару, <strong>CI/CD для Creatio на Kubernetes</strong> з
+                                GitLab, технічна валідація підходів до впровадження.</li>
+                            <li>Продовжив роботу над супроводом і підтримкою рішення банківського клієнта
+                                (Ліван).</li>
+                            <li>Відповідаю за життєвий цикл розробки внутрішнього інстансу Creatio компанії:
+                                оновлення платформи, процедура розгортання, кастомізації Freedom UI, бізнес-процеси
+                                та KPI-дашборди.</li>
+                            <li>Впроваджую <strong>розробку з використанням ШІ</strong> в команді: створив
+                                маркетплейс плагінів Claude Code для команди, брав участь у розробці ШІ-плагіна
+                                для оцінки проєктів і просуваю обмін знаннями через проєктну базу знань;
+                                сертифікований з <strong>Creatio.ai</strong> (2026).</li>
+                            <li>Вдосконалив внутрішні процеси: релізний процес, планування спринтів, аналітичні
+                                дашборди команди та обмін знаннями.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3><em>Розробник бізнес-рішень</em>,
+
+    <a href="https://www.creatio.com/">Creatio (колишній Terrasoft)</a>
+
+    </h3> <span class="tenure">2020-03 — 2025-02</span>| <span class="keywords">Creatio ExtJS NET Core C# Веб-розробка CI/CD Jira Confluence PL/SQL Oracle DB MS SQL IIS </span>
+                        <p>
+                            <p>Full-stack розробник у проєктах впровадження CRM/BPM на платформі Creatio
+                                для корпоративних клієнтів із банківської сфери, платіжних систем, фінтеху,
+                                роздрібної торгівлі, управління нерухомістю та ветеринарної фармацевтики
+                                на Близькому Сході та в Європі.</p>
+                        </p>
+                        <ul>
+                            <li>Розробляв і впроваджував бізнес-логіку як full-stack розробник (ExtJS/jQuery/C#/NET
+                                Core) у проєктах на Creatio.</li>
+                            <li>Банківська CRM для банку в <strong>Лівані</strong>: впровадження та подальший
+                                етап супроводу й підтримки (2020–2025).</li>
+                            <li>CRM для національного <strong>платіжного</strong> оператора <strong>Саудівської Аравії</strong> (2020–2022).</li>
+                            <li>CRM для міжнародної <strong>фінтех/брокерської</strong> компанії (2020–2023).</li>
+                            <li>Впровадження першої фази для компанії з <strong>управління нерухомістю</strong> у <strong>Великій Британії</strong> (2023–2024).</li>
+                            <li>Підтримка та розробка для <strong>роздрібної</strong> мережі в <strong>Нідерландах</strong> і
+                                компанії з <strong>ветеринарної фармацевтики</strong> у <strong>Франції</strong>;
+                                етап discovery для банку в Румунії (2023).</li>
+                            <li>Адміністрував GitLab-сервер і автоматизацію CI/CD.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3><em>Старший офіцер з кібербезпеки інформаційних систем</em>,
+
+    <a href="http://www.mil.gov.ua/ukbs/">Центр кібербезпеки, Міністерство оборони України</a>
+
+    </h3> <span class="tenure">2015-02 — 2020-02</span>| <span class="keywords">Angular NET Core C# Веб-розробка Docker CI/CD PWA </span>
+                        <p>
+                            <p>Відповідав за інтеграцію SIEM-систем з API Центру кібербезпеки (який я
+                                розробив). Забезпечував повний цикл CI/CD для рішень, зокрема з використанням
+                                Docker.</p>
+                        </p>
+                        <ul>
+                            <li>Був у команді, що розробила реалізацію <strong>SIP-сервера</strong> для
+                                захищених мереж МО, яка використовується й нині.</li>
+                            <li>Розробив і впровадив <strong>API Центру кібербезпеки</strong> на стеку Angular
+                                та NET Core для структурованого та централізованого управління.</li>
+                            <li>Відповідав за безперервну інтеграцію та розробку <strong>API Центру кібербезпеки</strong> і
+                                підтримку <strong>Docker</strong>.</li>
+                            <li>Адміністрував GitLab-сервер і автоматизацію CI/CD у Центрі кібербезпеки
+                                загалом.</li>
+                            <li>Брав участь у міжнародних навчаннях (Ambermist 2019, Вільнюс, Литва; CWIX
+                                2018, Бидгощ, Польща).</li>
+                            <li>Закінчив Naval Postgraduate School, Монтерей, Каліфорнія, США. Програма:
+                                257.</li>
+                        </ul>
+                    </div>
+                </section>
+                <hr>
+                <section id="education">
+                    <header> <span class="fa fa-lg fa-mortar-board"></span> 
+                         <h2>Освіта</h2>
+
+                    </header>
+                    <div>
+                        
+<h3><em>Магістр</em>,
+
+<a href="http://viti.edu.ua">Військовий інститут телекомунікацій та інформатизації імені Героїв Крут (колишній КПІ)</a>
+
+</h3>
+<span class="tenure">2010-09 — 2015-02</span>| <span class="keywords">Алгоритми та структури даних Оптимізація C C++ Java HTTP TCP/IP Javascript </span>
+                        <p>Закінчив Військовий інститут телекомунікацій та інформатизації взимку
+                            2015 року. У дипломному проєкті розробив віртуальний симулятор сучасної
+                            радіостанції з використанням технологій WebRTC та WebGL, який і нині використовується
+                            студентами в навчальному процесі.</p>
+                    </div>
+                    <div>
+                        
+<h3><em>Без диплома</em>,
+
+<a href="https://nps.edu">Naval Postgraduate School, Монтерей, Каліфорнія, США</a>
+
+</h3>
+<span class="tenure">2018-06 — 2019-06</span>| <span class="keywords">Безпечне управління системами Мережева безпека Вразливості мереж і зниження ризиків Вступ до комп’ютерної безпеки Аналіз мережевого трафіку Комп’ютерна криміналістика </span>
+                        <p>Отримав сертифікат післядипломної освіти, що дає ґрунтовну базу знань
+                            і навичок із захисту, атаки та експлуатації комп’ютерних мереж, а також
+                            глибоке розуміння роботи в реальних операційних ситуаціях у сфері кібербезпеки.</p>
+                    </div>
+                    <div>
+                        
+<h3><em>Сертифікат</em>,
+
+<a href="https://nps.edu">NATO School, Обераммергау, Німеччина</a>
+
+</h3>
+<span class="tenure">2016-04 — 2016-06</span>| <span class="keywords">Оцінка вразливостей Зниження ризиків </span>
+                        <p>Успішно завершив курс M6-109 Network Vulnerability Assessment &amp; Risk
+                            Mitigation, наприкінці якого склав іспит <strong>Certified Ethical Hacker</strong>.</p>
+                    </div>
+                </section>
+                <hr>
+                <section id="samples">
+                    <header> <span class="fa fa-lg fa-share"></span> 
+                         <h2>Проєкти</h2>
+
+                    </header>
+                    <div>
+                         <h3>
+    Kanban-компонент для Creatio
+    </h3>
+ <span class="tenure">2026-08</span>
+
+                        <p>Вебкомпонент на Angular 17, вбудований у сторінки Creatio Freedom UI як
+                            мікрофронтенд (Module Federation, Shadow DOM). Провідний розробник.</p>
+                        <ul>
+                            <li>Дошка з drag-and-drop для будь-якого списку Creatio: налаштовувані колонки,
+                                ручне та автоматичне згортання порожніх колонок, статусні мітки в кольорах
+                                картки.</li>
+                            <li>Оновлення в реальному часі при додаванні записів, вибір виконавця з посторінковим
+                                завантаженням, локалізація англійською та українською.</li>
+                            <li>Тести на Jest із покриттям, збірка та розгортання пакета Creatio через <strong>clio</strong>,
+                                робота через merge request у GitLab.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    capy: маркетплейс плагінів Claude Code
+    </h3>
+ <span class="tenure">2026-08</span>
+
+                        <p>Внутрішній маркетплейс плагінів Claude Code для команди Solution Advisors.
+                            Автор і мейнтейнер.</p>
+                        <ul>
+                            <li><strong>capy-case-kit</strong>: отримує звернення підтримки з work.creatio.com
+                                через OData (лише читання) у локальний знімок, аналізує його та готує стислий
+                                бриф.</li>
+                            <li><strong>capy-kb</strong>: завантажує базу знань проєкту (спільні стандарти,
+                                опис проєкту, поточний напрям) у кожну сесію та записує рішення назад.</li>
+                            <li><strong>capy-standards</strong>: спільні правила для агентів, що працюють
+                                із середовищами Creatio, а також для гілкування й релізів репозиторіїв
+                                компонентів; кожен плагін випускається окремо через GitLab CI.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    Плагін для ШІ-оцінки проєктів
+    </h3>
+ <span class="tenure">2026-08</span>
+
+                        <p>Брав участь у розробці плагіна Claude Code, який перетворює вхідні вимоги
+                            на структуровану оцінку трудовитрат в Excel для проєктів Creatio (CRM/no-code
+                            та ШІ-агенти).</p>
+                    </div>
+                    <div>
+                         <h3>
+    Telegram Mini App на TON
+    </h3>
+ <span class="tenure">2023-01</span>
+
+                        <p>Telegram Mini App на блокчейні TON, 2023–2024. Основний фронтенд-розробник
+                            (~570 комітів).</p>
+                        <ul>
+                            <li>Angular, Angular Material та локалізація на Transloco; нескінченна прокрутка,
+                                QR-коди та анімований інтерфейс, адаптований під Telegram web view.</li>
+                            <li>Брав участь у розробці бекенду на Go та адмін-панелі; зображення роздаються
+                                з S3-сумісного CDN.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    API Центру кібербезпеки
+    </h3>
+ <span class="tenure">2019-01</span>
+
+                        <p>Система структурованого та централізованого управління для Центру кібербезпеки
+                            Міністерства оборони на Angular та NET Core.</p>
+                        <ul>
+                            <li>Інтеграція з SIEM-системами.</li>
+                            <li>Контейнеризація в Docker, постачання через GitLab CI/CD.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez/sweetskin">sweetskin.kiev.ua</a>
+    </h3>
+ <span class="tenure">2019-10</span>
+
+                        <p>Прогресивний вебзастосунок (PWA) для київського бізнесу: Angular 8, Angular
+                            Material та Flex Layout, service workers для роботи офлайн, бекенд на Firebase
+                            (AngularFire).</p>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez?tab=repositories&q=topic%3Aboards">Boards</a>
+    </h3>
+ <span class="tenure">2019-01</span>
+
+                        <p>Односторінковий застосунок на Angular та Laravel, фриланс-проєкт за
+                            <a
+                            href="https://1drv.ms/b/s!ApXwf6UyDzJahzjtEn7-oWxwppFS">специфікацією замовника</a>.</p>
+                    </div>
+                    <div>
+                         <h3>
+    UAF-SIP Server
+    </h3>
+ <span class="tenure">2016-01</span>
+
+                        <p>SIP-сервер, що реалізує RFC 3261, розроблений для захищених мереж Міністерства
+                            оборони; використовується й нині.</p>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez/en4fun">en4fun</a>
+    </h3>
+ <span class="tenure">2016-08</span>
+
+                        <p>Мобільний застосунок на Ionic/Angular для приватних шкіл англійської мови
+                            з API відмінювання слів на C# (<a href="https://github.com/orangeeez/word-conjuctor-api">word-conjuctor-api</a>);
+                            вхід через Facebook та уроки з YouTube.</p>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez/blindating">Blindating</a>
+    </h3>
+ <span class="tenure">2016-04</span>
+
+                        <p>Вебзастосунок для відеознайомств на WebRTC із власним сигнальним сервером;
+                            постачається як Docker-образи застосунку та SQL Server 2016.</p>
+                    </div>
+                </section>
+                <hr>
+                <section id="reading">
+                    <header> <span class="fa fa-lg fa-book"></span> 
+                         <h2>Читаю</h2>
+
+                    </header>
+                    <div>
+                         <h3><em><a href="https://code.claude.com/docs/en/overview">Документація Claude Code та блог Anthropic Engineering</a></em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Плагіни, скіли, субагенти та хуки; основа для ШІ-інструментів, які я створюю
+                            для команди.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://learn.microsoft.com/dotnet/">Microsoft Learn: .NET і SQL Server</a></em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Довідник з C#/.NET, ASP.NET Core та SQL Server для бекенд-розробки на
+                            Creatio.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://blog.angular.dev/">Angular Blog</a></em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Нотатки до релізів і статті команди Angular.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://javascriptweekly.com/">Розсилка JavaScript Weekly</a></em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Щотижневий дайджест новин, бібліотек і статей про JavaScript і TypeScript.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://frontendfoc.us/">Розсилка Frontend Focus</a></em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Щотижневий огляд HTML, CSS, браузерних API, продуктивності та доступності.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://medium.com/">Medium</a></em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Передплатник: статті про розробку програмного забезпечення.</p>
+                    </div>
+                    <div>
+                         <h3><em>«Кульбабове вино»</em>, Рей Бредбері</h3>
+ <span class="tenure">нині</span>
+
+                        <p>Роман про одне літо дорослішання.</p>
+                    </div>
+                </section>
+                <hr>
+                <section id="recognition">
+                    <header> <span class="fa fa-lg fa-trophy"></span> 
+                         <h2>Сертифікати та нагороди</h2>
+
+                    </header>
+                    <div>
+                         <h3><em>Сертифікація Creatio.ai</em>, <a href="https://academy.creatio.com/">Creatio Academy</a></h3>
+ <span class="tenure">2026</span>
+
+                        <p>Сертифікований з Creatio.ai — ШІ-складової платформи Creatio (результат
+                            92%).</p>
+                    </div>
+                    <div>
+                         <h3><em>Certified Ethical Hacker (CEH)</em>, <a href="https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/">EC Council</a></h3>
+ <span class="tenure">2018</span>
+
+                        <p>Certified Ethical Hacker — фахівець, який уміє шукати слабкі місця та
+                            вразливості в цільових системах і використовує ті самі знання та інструменти,
+                            що й зловмисник, але в законний і легітимний спосіб.</p>
+                    </div>
+                </section>
+                <hr>
+                <section id="interests">
+                    <header> <span class="fa fa-lg fa-bicycle"></span> 
+                         <h2>Інтереси</h2>
+
+                    </header>
+                    <div>
+                         <h3><em>Футбол</em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Пристрасний футбольний уболівальник, особливо захоплююся талантом Мессі.</p>
+                    </div>
+                    <div>
+                         <h3><em>Подорожі</em></h3>
+ <span class="tenure">нині</span>
+
+                        <p>Живи без відмовок і подорожуй без жалю.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </body>
+
+</html>

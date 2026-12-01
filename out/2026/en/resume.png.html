@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html>
+    
+    <head>
+        <meta charset="utf-8">
+        <title>Andrew Ryzhkov</title>
+        <link href='https://fonts.googleapis.com/css?family=Open+Sans:400,300,300italic,400italic,600,600italic,700,700italic'
+        rel='stylesheet' type='text/css'>
+        <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.5.0/css/font-awesome.min.css">
+        <style>
+            * {
+              box-sizing: border-box;
+            }
+            
+            main {
+              display: block;
+            }
+            
+            body {
+              font-size: 15px;
+              color: #333;
+              line-height: 1.42857143;
+              background-color: #F0F0F0;
+              margin: 0;
+              padding: 0;
+              font-family: 'Open Sans', 'Helvetica Neue', 'Helvetica', 'Segoe UI', 'Calibri', 'sans-serif';
+            }
+            
+            /* Typical page borders are awkward when rendered to PDF. */
+            body.pdf {
+              background-color: #FFFFFF;
+            }
+            
+            /* Adobe or wkhtmltopdf has issues with the <main> tag, so we use <div> for
+            the PDF case, <main> for the HTML case, and style both via an ID. */
+            #main {
+              background-color: #FFF;
+              margin: 10px;
+              padding: 10px;
+              border: 1px solid #E6E6E6;
+            }
+            
+            body.pdf > #main {
+              border: none;
+            }
+            
+            #container > header {
+              padding-top: 6em;
+              padding-bottom: 1em;
+            }
+            
+            body.pdf #container > header {
+              padding: 0;
+            }
+            
+            #main > #container > section {
+              margin-left: 150px;
+              position: relative;
+              display: block;
+            }
+            
+            section > div {
+              margin-bottom: 60px;
+            }
+            
+            span.fa
+            {
+              font-size: 56px;
+              position: absolute;
+              top: 37px;
+              transform: translateY(-50%);
+              left: -100px;
+              color: #1a4367;
+            }
+            
+            hr {
+              margin-top: 20px;
+              margin-bottom: 20px;
+              border: 0;
+              border-top: 1px solid #EEE;
+            }
+            
+            .tenure, .keywords {
+              font-size: 75%;
+            }
+            
+            h1 {
+              margin: 0;
+              font-size: 46px;
+              display: inline-block;
+            }
+            
+            h2 {
+              font-size: 30px;
+              color: #4376a2;
+              text-transform: uppercase;
+              font-weight: normal;
+              padding-top: 20px;
+              margin-bottom: 60px;
+            }
+            
+            h3 {
+              margin-bottom: 0;
+              font-size: 18px;
+            }
+            
+            a, a:visited {
+              color: #428BCA;
+              text-decoration: none;
+              font-weight: bold;
+            }
+            
+            a:hover {
+              text-decoration: underline;
+            }
+            
+            .defunct {
+              color: #989898;
+              font-weight: bold;
+            }
+            
+            #summary {
+              font-size: 150%;
+              margin-left: 0;
+              padding: 20px 0;
+            }
+            
+            #summary > p > strong {
+              font-size: 1.25em;
+            }
+            
+            #contact {
+              float: right;
+            }
+            
+            #summary > header > .fa-info {
+              font-size: 70px;
+              letter-spacing: 5px;
+              text-transform: uppercase;
+              font-weight: normal;
+              top: 50%;
+              left: -85px;
+              transform: translateY(-50%);
+            }
+            
+            #summary h2 {
+              display: none;
+            }
+            
+            
+            .label-keyword {
+              display: inline-block;
+              background: #e8f4ff;
+              color: black;
+              font-size: 0.9em;
+              padding: 5px;
+              border: 1px solid #357ebd;
+              border-radius: 5px;
+              margin-top: 2px;
+              font-weight: bold;
+              text-align: center;
+            }
+            
+            .notes {
+              font-size: 10px;
+              display: block;
+              font-weight: normal;
+              text-transform: uppercase;
+            }
+            
+            .card-skills {
+                position: relative;
+            }
+            .card-nested {
+                min-height: 0;
+                margin-bottom: 10px;
+                border-width: 1px 0 0 0;
+            }
+            .card {
+                background: #FFF;
+                border-radius: 3px;
+                padding: 10px;
+            }
+            
+            .skill-level {
+              border-radius: 3px;
+              position: absolute;
+              top: 10px;
+              bottom: 10px;
+              left: 0;
+              width: 10px;
+              box-shadow: inset 0 0 1px rgba(0, 0, 0, 0.5);
+            }
+            .skill-level .skill-progress {
+              position: absolute;
+              border-radius: 3px;
+              bottom: 0;
+              width: 100%;
+              -webkit-transition: height 1s ease;
+            }
+            .skill-level .skill-progress.beginner {
+              height: 50%;
+              background: #e74c3c;
+            }
+            .skill-level .skill-progress.intermediate {
+              height: 70%;
+              background: #f1c40f;
+            }
+            .skill-level .skill-progress.advanced {
+              height: 80%;
+              background: #428bca;
+            }
+            .skill-level .skill-progress.master {
+              height: 95%;
+              background: #5cb85c;
+            }
+            .skill-info {
+              margin-left: 10px;
+            }
+            @media (max-width: 480px) {
+              .skill-info {
+                margin-left: 20px;
+              }
+            }
+            .skill-info > strong {
+              font-weight: 400;
+              font-size: 24px;
+              color: #1d1d1d;
+              line-height: 24px;
+            }
+            
+            .list-unstyled {
+              padding-left: 0;
+              list-style: none;
+            }
+            
+            .card-skills {
+              position: relative;
+            }
+            
+            .space-top {
+                margin-top: 5px;
+            }
+            
+            #container {
+              max-width: 800px;
+              margin: 0 auto;
+            }
+            
+            #elevator-pitch {
+              text-align: center;
+              font-size: 24px;
+              color: #BFC1C3;
+              text-transform: uppercase;
+              font-weight: normal;
+            }
+            
+            .res-label {
+              font-style: italic;
+            }
+        </style>
+    </head>
+    
+    <body>
+        <main id="main">
+            <div id="container">
+                <header>
+                     <h1>Andrew Ryzhkov</h1>
+                    <div id="contact">
+                        <div class="email"><a href="mailto:andrewryzhkov@outlook.com">andrewryzhkov@outlook.com</a>
+                        </div>
+                        <div class="phone">+38 (091) 30-44-777</div>
+                        <div class="website"><a href="https://github.com/orangeeez">https://github.com/orangeeez</a>
+                        </div>
+                    </div>
+                </header>
+                <hr>
+                <section id="summary">
+                    <header> <span class="fa fa-lg fa-info"></span> 
+                         <h2>info</h2>
+
+                    </header>Technical leader with 10+ years in software engineering. Since 2020 at <strong>Creatio</strong>:
+                    delivered enterprise CRM/BPM solutions for banking, payments, fintech,
+                    retail and property management customers, and since 2025 lead a solution
+                    development team as <strong>Technical Leader</strong>. Before that, 5 years
+                    at the Cyber Security Center of the Ministry of Defence of Ukraine. Strengths: <strong>Creatio</strong> platform, <strong>C#/.NET</strong>, <strong>Angular</strong>,
+                    SQL, CI/CD, solution architecture and AI-assisted development.</section>
+                <hr>
+                <section id="skills">
+                    <header>
+                         <h2>Skills</h2>
+                    </header> <span class="fa fa-lg fa-code"></span>
+                    <ul class="list-unstyled">
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="advanced" data-placement="left">
+                                <div class="skill-progress advanced"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Creatio Platform</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Freedom UI</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Classic UI (ExtJS)</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Business processes (BPMN)</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Creatio.ai</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Packages &amp; SDLC</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Integrations</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Performance troubleshooting</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="advanced" data-placement="left">
+                                <div class="skill-progress advanced"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Leadership</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Team leadership</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Mentoring</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Sprint planning</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Technical advisory</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Solution architecture</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Estimation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="advanced" data-placement="left">
+                                <div class="skill-progress advanced"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Web Development</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">C#</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">NET Core</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Angular</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">JS/ES6+</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">HTML5</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">CSS/SCSS</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">REST API</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">PWA</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="intermediate" data-placement="left">
+                                <div class="skill-progress intermediate"></div>
+                            </div>
+                            <div class="skill-info"> <strong>DevOps &amp; Data</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">GitLab CI</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Docker, compose, swarm</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Kubernetes</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">CI/CD</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Microsoft SQL Server</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">PostgreSQL</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Oracle DB</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">IIS</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="intermediate" data-placement="left">
+                                <div class="skill-progress intermediate"></div>
+                            </div>
+                            <div class="skill-info"> <strong>Cybersecurity</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Fundamentals of TCP/IP-based networking</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Packet-level traffic analysis</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Traffic filtering types and methodology</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                        <li class="card card-nested card-skills">
+                            <div class="skill-level" rel="tooltip" title="intermediate" data-placement="left">
+                                <div class="skill-progress intermediate"></div>
+                            </div>
+                            <div class="skill-info"> <strong>AI-assisted development</strong>
+                                <div class="space-top labels">
+                                    <div class="label label-keyword"> <span class="kw">Claude Code</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Plugins &amp; skills</span>
+                                    </div>
+                                    <div class="label label-keyword"> <span class="kw">Creatio.ai</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </li>
+                    </ul>
+                </section>
+                <hr>
+                <section id="employment">
+                    <header> <span class="fa fa-lg fa-building"></span> 
+                         <h2>employment</h2>
+
+                    </header>
+                    <div>
+                         <h3><em>Technical Leader, Solution Development</em>,
+
+    <a href="https://www.creatio.com/">Creatio</a>
+
+    </h3> <span class="tenure">2025-03 — Present</span>| <span class="keywords">Creatio Freedom UI C# NET PostgreSQL MS SQL GitLab CI/CD Kubernetes Solution architecture Team leadership AI-assisted development </span>
+                        <p>
+                            <p>Lead a team of business solutions developers in the Solution Development
+                                unit, act as the escalation point and technical advisor for partners and
+                                customers on complex Creatio implementations, and drive engineering process
+                                improvements.</p>
+                        </p>
+                        <ul>
+                            <li>Lead the team&#39;s day-to-day engineering: stand-ups, sprint planning,
+                                regular 1:1s and mentoring of developers; align with other tech leads in
+                                regular syncs.</li>
+                            <li>Provide expert and architecture advisory on partner and customer requests
+                                across Europe, the Middle East, Asia and North America: target architecture
+                                for on-premise Creatio, <strong>MS SQL to PostgreSQL</strong> migrations,
+                                on-premise to cloud consolidation reviews, <strong>CI/CD for Creatio on Kubernetes</strong> with
+                                GitLab, and technical validation of delivery approaches.</li>
+                            <li>Continued delivery for a banking customer&#39;s application maintenance
+                                and support (Lebanon).</li>
+                            <li>Own the development lifecycle of the company&#39;s internal Creatio instance:
+                                platform upgrades, deployment procedure, Freedom UI customizations, business
+                                processes and KPI dashboards.</li>
+                            <li>Drive <strong>AI-assisted development</strong> in the team: built the team&#39;s
+                                Claude Code plugin marketplace, contributed to an AI project-estimation
+                                plugin and promoted project knowledge-base sharing; certified in <strong>Creatio.ai</strong> (2026).</li>
+                            <li>Improved internal processes: release process, sprint planning, team analytics
+                                dashboards and knowledge sharing.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3><em>Business Solutions Developer</em>,
+
+    <a href="https://www.creatio.com/">Creatio (former Terrasoft)</a>
+
+    </h3> <span class="tenure">2020-03 — 2025-02</span>| <span class="keywords">Creatio ExtJS NET Core C# Web development CI/CD Jira Confluence PL/SQL Oracle DB MS SQL IIS </span>
+                        <p>
+                            <p>Full-stack developer on Creatio CRM/BPM implementation projects for enterprise
+                                customers in banking, payments, fintech, retail, property management and
+                                animal health across the Middle East and Europe.</p>
+                        </p>
+                        <ul>
+                            <li>Developed and implemented business logic as a full-stack developer (ExtJS/jQuery/C#/NET
+                                Core) on Creatio projects.</li>
+                            <li>Banking CRM for a bank in <strong>Lebanon</strong>: implementation and
+                                the following application maintenance and support phase (2020-2025).</li>
+                            <li>CRM for the national <strong>payments</strong> operator of <strong>Saudi Arabia</strong> (2020-2022).</li>
+                            <li>CRM for an international <strong>fintech/brokerage</strong> company (2020-2023).</li>
+                            <li>Phase 1 implementation for a <strong>property management</strong> company
+                                in the <strong>UK</strong> (2023-2024).</li>
+                            <li>Support and development for a <strong>retail</strong> chain in the <strong>Netherlands</strong> and
+                                an <strong>animal health</strong> company in <strong>France</strong>; discovery
+                                phase for a bank in Romania (2023).</li>
+                            <li>Managed GitLab server and CI/CD automation.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3><em>Cybersecurity senior officer of information systems</em>,
+
+    <a href="http://www.mil.gov.ua/ukbs/">Cyber Security Center, Ministry of Defence</a>
+
+    </h3> <span class="tenure">2015-02 — 2020-02</span>| <span class="keywords">Angular NET Core C# Web development Docker CI/CD PWA </span>
+                        <p>
+                            <p>I was responsible for integration between SIEM systems and Cyber Security
+                                Center API (which was developed by me). I was providing full CI/CD support
+                                for solutions including Docker technologies</p>
+                        </p>
+                        <ul>
+                            <li>Was a part of team which is developed <strong>SIP Server</strong> implementation
+                                for secure networks in MoD and using nowadays.</li>
+                            <li>Developed and implemented <strong>Cyber Security Center API</strong> based
+                                on Angular &amp; NET Core stack for structuring and centralized management.</li>
+                            <li>Was responsible for continuous integration &amp; development of <strong>Cyber Security Center API</strong> and
+                                providing <strong>Docker</strong> support</li>
+                            <li>Managed GitLab server &amp; CI/CD automation in Cyber Security Center
+                                overall</li>
+                            <li>Participated in international exercises (Ambermist 2019, Vilnius, Lithuania.
+                                CWIX 2018, Bydgoszcz, Poland).</li>
+                            <li>Graduated from Naval Postgraduate School, Monterey, CA, USA. Curriculum:
+                                257.</li>
+                        </ul>
+                    </div>
+                </section>
+                <hr>
+                <section id="education">
+                    <header> <span class="fa fa-lg fa-mortar-board"></span> 
+                         <h2>education</h2>
+
+                    </header>
+                    <div>
+                        
+<h3><em>Master</em>,
+
+<a href="http://viti.edu.ua">Military Institute of Telecommunications and Informatization the name of Heroes of Kruty (former KPI)</a>
+
+</h3>
+<span class="tenure">2010-09 — 2015-02</span>| <span class="keywords">Data Algorithms Optimization C C++ Java HTTP TCP/IP Javascript </span>
+                        <p>Graduated of Institute of Telecommunications and Informatization, winter
+                            of 2015. In diploma project presented to the commission I developed virtual
+                            simulator of a modern radio station using WebRTC &amp; WebGL technologies,
+                            which was used by student for educational purposes nowadays.</p>
+                    </div>
+                    <div>
+                        
+<h3><em>Non-diploma</em>,
+
+<a href="https://nps.edu">Naval Postgraduate School, Monterey, CA, USA</a>
+
+</h3>
+<span class="tenure">2018-06 — 2019-06</span>| <span class="keywords">Secure Management of Systems Network Security Network Vulnerability and Risk Mitigation Introduction to Computer Security Network Traffic Analysis Computer Forensics </span>
+                        <p>Received graduate certificate provided a rigorous foundation upon which
+                            to build knowledge and skills in computer network defense, attack and exploitation
+                            and detailed understanding of, and ability to, function in real operational
+                            situations involving cyber security.</p>
+                    </div>
+                    <div>
+                        
+<h3><em>Certificate</em>,
+
+<a href="https://nps.edu">NATO SCHOOL, Oberammergau, Germany</a>
+
+</h3>
+<span class="tenure">2016-04 — 2016-06</span>| <span class="keywords">Vulnerability assessment Risk mitigation </span>
+                        <p>Successfully completed M6-109 Network Vulnerability Assessment &amp; Risk
+                            Mitigation Course at the end of which passed the <strong>Certified Ethical Hacker Certification</strong>
+                        </p>
+                    </div>
+                </section>
+                <hr>
+                <section id="samples">
+                    <header> <span class="fa fa-lg fa-share"></span> 
+                         <h2>samples</h2>
+
+                    </header>
+                    <div>
+                         <h3>
+    Kanban component for Creatio
+    </h3>
+ <span class="tenure">2026-08</span>
+
+                        <p>Angular 17 web component embedded into Creatio Freedom UI pages as a micro-frontend
+                            (Module Federation, Shadow DOM). Lead developer.</p>
+                        <ul>
+                            <li>Drag-and-drop board over any Creatio list: configurable columns, manual
+                                and automatic collapse of empty columns, status pills in the card colours.</li>
+                            <li>Live updates when records are added, assignee picker with paged loading,
+                                English and Ukrainian localization.</li>
+                            <li>Jest tests with coverage, Creatio package build and deployment with <strong>clio</strong>,
+                                GitLab merge-request workflow.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    capy: Claude Code plugin marketplace
+    </h3>
+ <span class="tenure">2026-08</span>
+
+                        <p>Internal marketplace of Claude Code plugins for the Solution Advisors
+                            team. Author and maintainer.</p>
+                        <ul>
+                            <li><strong>capy-case-kit</strong>: fetches a work.creatio.com support case
+                                through read-only OData into a local snapshot, digests it and writes a
+                                brief.</li>
+                            <li><strong>capy-kb</strong>: loads a project&#39;s knowledge base (shared
+                                standards, project entry, current stream) into every session and writes
+                                decisions back.</li>
+                            <li><strong>capy-standards</strong>: shared rules for agents working on Creatio
+                                environments and for branching and releasing component repositories; each
+                                plugin is released on its own through GitLab CI.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    AI project estimation plugin
+    </h3>
+ <span class="tenure">2026-08</span>
+
+                        <p>Contributed to a Claude Code plugin that turns incoming requirements into
+                            a structured Excel effort estimation for Creatio projects (CRM/no-code
+                            and AI agents).</p>
+                    </div>
+                    <div>
+                         <h3>
+    Telegram Mini App on TON
+    </h3>
+ <span class="tenure">2023-01</span>
+
+                        <p>Telegram Mini App on the TON blockchain, 2023-2024. Main front-end developer
+                            (~570 commits).</p>
+                        <ul>
+                            <li>Angular, Angular Material and Transloco localization; infinite scroll,
+                                QR codes and animated UI tuned for the Telegram web view.</li>
+                            <li>Contributed to the Go back end and the admin panel; images served from
+                                an S3-compatible CDN.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    Cyber Security Center API
+    </h3>
+ <span class="tenure">2019-01</span>
+
+                        <p>Structured, centralized management system for the Cyber Security Center
+                            of the Ministry of Defence, built on Angular and NET Core.</p>
+                        <ul>
+                            <li>Integration with SIEM systems.</li>
+                            <li>Containerized with Docker, delivered through GitLab CI/CD.</li>
+                        </ul>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez/sweetskin">sweetskin.kiev.ua</a>
+    </h3>
+ <span class="tenure">2019-10</span>
+
+                        <p>Progressive web app for a Kyiv business: Angular 8, Angular Material and
+                            Flex Layout, service workers for offline use, Firebase (AngularFire) back
+                            end.</p>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez?tab=repositories&q=topic%3Aboards">Boards</a>
+    </h3>
+ <span class="tenure">2019-01</span>
+
+                        <p>Single-page application built with Angular and Laravel as a freelance
+                            project, to the customer&#39;s <a href="https://1drv.ms/b/s!ApXwf6UyDzJahzjtEn7-oWxwppFS">specification</a>.</p>
+                    </div>
+                    <div>
+                         <h3>
+    UAF-SIP Server
+    </h3>
+ <span class="tenure">2016-01</span>
+
+                        <p>SIP server implementing RFC 3261, developed for secure networks of the
+                            Ministry of Defence and still in use.</p>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez/en4fun">en4fun</a>
+    </h3>
+ <span class="tenure">2016-08</span>
+
+                        <p>Ionic/Angular mobile app for private English schools, with a C# word-conjugation
+                            API (<a href="https://github.com/orangeeez/word-conjuctor-api">word-conjuctor-api</a>);
+                            Facebook sign-in and YouTube lessons.</p>
+                    </div>
+                    <div>
+                         <h3>
+    <a href="https://github.com/orangeeez/blindating">Blindating</a>
+    </h3>
+ <span class="tenure">2016-04</span>
+
+                        <p>Video dating web app over WebRTC with its own signalling server; shipped
+                            as Docker images for the app and SQL Server 2016.</p>
+                    </div>
+                </section>
+                <hr>
+                <section id="reading">
+                    <header> <span class="fa fa-lg fa-book"></span> 
+                         <h2>reading</h2>
+
+                    </header>
+                    <div>
+                         <h3><em><a href="https://code.claude.com/docs/en/overview">Claude Code documentation and Anthropic Engineering blog</a></em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Plugins, skills, subagents and hooks; how I build AI-assisted tooling
+                            for the team.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://learn.microsoft.com/dotnet/">Microsoft Learn: .NET and SQL Server</a></em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Reference for C#/.NET, ASP.NET Core and SQL Server behind Creatio back-end
+                            work.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://blog.angular.dev/">Angular Blog</a></em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Release notes and articles from the Angular team.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://javascriptweekly.com/">JavaScript Weekly newsletter</a></em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Weekly digest of JavaScript and TypeScript news, libraries and articles.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://frontendfoc.us/">Frontend Focus newsletter</a></em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Weekly roundup of HTML, CSS, browser APIs, performance and accessibility.</p>
+                    </div>
+                    <div>
+                         <h3><em><a href="https://medium.com/">Medium</a></em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Subscriber: software engineering articles.</p>
+                    </div>
+                    <div>
+                         <h3><em>Dandelion Wine</em>, Ray Bradbury</h3>
+ <span class="tenure">Current</span>
+
+                        <p>Novel about one summer of growing up.</p>
+                    </div>
+                </section>
+                <hr>
+                <section id="recognition">
+                    <header> <span class="fa fa-lg fa-trophy"></span> 
+                         <h2>recognition</h2>
+
+                    </header>
+                    <div>
+                         <h3><em>Creatio.ai Certification</em>, <a href="https://academy.creatio.com/">Creatio Academy</a></h3>
+ <span class="tenure">2026</span>
+
+                        <p>Certified in Creatio.ai, the AI layer of the Creatio platform (score 92%).</p>
+                    </div>
+                    <div>
+                         <h3><em>Certified Ethical Hacker</em>, <a href="https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/">EC Council</a></h3>
+ <span class="tenure">2018</span>
+
+                        <p>A Certified Ethical Hacker is a skilled professional who understands and
+                            knows how to look for weaknesses and vulnerabilities in target systems
+                            and uses the same knowledge and tools as a malicious hacker, but in a lawful
+                            and legitimate manner</p>
+                    </div>
+                </section>
+                <hr>
+                <section id="interests">
+                    <header> <span class="fa fa-lg fa-bicycle"></span> 
+                         <h2>interests</h2>
+
+                    </header>
+                    <div>
+                         <h3><em>Soccer</em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Passionate soccer fan, especially Messi&#39;s talent</p>
+                    </div>
+                    <div>
+                         <h3><em>Traveler</em></h3>
+ <span class="tenure">Current</span>
+
+                        <p>Live with no excuses and travel with no regrets.</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </body>
+
+</html>

@@ -1,0 +1,350 @@
+name: 'Андрій Рижков'
+meta:
+  format: FRESH@0.6.0
+  version: 0.2.0
+info:
+  label: 'Технічний лідер | Creatio, C#/.NET, Full-stack'
+  brief: 'Технічний лідер із понад 10 роками досвіду в розробці програмного забезпечення. З 2020 року в <strong>Creatio</strong>: впроваджував корпоративні CRM/BPM-рішення для клієнтів із банківської сфери, платіжних систем, фінтеху, роздрібної торгівлі та управління нерухомістю, а з 2025 року очолюю команду розробки рішень як <strong>технічний лідер</strong>. До цього — 5 років у Центрі кібербезпеки Міністерства оборони України. Сильні сторони: платформа <strong>Creatio</strong>, <strong>C#/.NET</strong>, <strong>Angular</strong>, SQL, CI/CD, архітектура рішень та розробка з використанням ШІ.'
+  image: 'https://1drv.ms/u/s!ApXwf6UyDzJahzBV2sOUDGviRlHE'
+contact:
+  website: 'https://github.com/orangeeez'
+  phone: '+38 (091) 30-44-777'
+  email: andrewryzhkov@outlook.com
+  other:
+    - orangeeez27.05.93@gmail.com
+location:
+  address: 'вул. Сабурова, 5'
+  city: Київ
+  code: '02222'
+  country: UA
+social:
+  -
+    label: ""
+    network: GitHub
+    user: orangeeez
+    url: 'https://github.com/orangeeez'
+employment:
+  summary: 'Технічне лідерство та full-stack розробка корпоративних CRM/BPM-рішень на платформі Creatio; раніше — full-stack розробка з ухилом у кібербезпеку'
+  history:
+    -
+      employer: Creatio
+      url: 'https://www.creatio.com/'
+      position: 'Технічний лідер, Solution Development'
+      summary: 'Керую командою розробників бізнес-рішень у підрозділі Solution Development, є точкою ескалації та технічним радником для партнерів і клієнтів у складних впровадженнях Creatio, а також вдосконалюю інженерні процеси.'
+      start: 2025-03
+      keywords:
+        - Creatio
+        - 'Freedom UI'
+        - 'C#'
+        - NET
+        - PostgreSQL
+        - 'MS SQL'
+        - 'GitLab CI/CD'
+        - Kubernetes
+        - 'Архітектура рішень'
+        - 'Лідерство в команді'
+        - 'Розробка з ШІ'
+      highlights:
+        - 'Організовую щоденну інженерну роботу команди: стендапи, планування спринтів, регулярні 1:1 та менторинг розробників; узгоджую роботу з іншими технічними лідерами на регулярних синках.'
+        - 'Надаю експертні та архітектурні консультації за запитами партнерів і клієнтів у Європі, на Близькому Сході, в Азії та Північній Америці: цільова архітектура on-premise Creatio, **міграція з MS SQL на PostgreSQL**, ревʼю консолідації on-premise у хмару, **CI/CD для Creatio на Kubernetes** з GitLab, технічна валідація підходів до впровадження.'
+        - 'Продовжив роботу над супроводом і підтримкою рішення банківського клієнта (Ліван).'
+        - 'Відповідаю за життєвий цикл розробки внутрішнього інстансу Creatio компанії: оновлення платформи, процедура розгортання, кастомізації Freedom UI, бізнес-процеси та KPI-дашборди.'
+        - 'Впроваджую **розробку з використанням ШІ** в команді: створив маркетплейс плагінів Claude Code для команди, брав участь у розробці ШІ-плагіна для оцінки проєктів і просуваю обмін знаннями через проєктну базу знань; сертифікований з **Creatio.ai** (2026).'
+        - 'Вдосконалив внутрішні процеси: релізний процес, планування спринтів, аналітичні дашборди команди та обмін знаннями.'
+    -
+      employer: 'Creatio (колишній Terrasoft)'
+      url: 'https://www.creatio.com/'
+      position: 'Розробник бізнес-рішень'
+      summary: 'Full-stack розробник у проєктах впровадження CRM/BPM на платформі Creatio для корпоративних клієнтів із банківської сфери, платіжних систем, фінтеху, роздрібної торгівлі, управління нерухомістю та ветеринарної фармацевтики на Близькому Сході та в Європі.'
+      start: 2020-03
+      keywords:
+        - Creatio
+        - ExtJS
+        - 'NET Core'
+        - 'C#'
+        - Веб-розробка
+        - CI/CD
+        - Jira
+        - Confluence
+        - PL/SQL
+        - 'Oracle DB'
+        - 'MS SQL'
+        - IIS
+      highlights:
+        - 'Розробляв і впроваджував бізнес-логіку як full-stack розробник (ExtJS/jQuery/C#/NET Core) у проєктах на Creatio.'
+        - 'Банківська CRM для банку в **Лівані**: впровадження та подальший етап супроводу й підтримки (2020–2025).'
+        - 'CRM для національного **платіжного** оператора **Саудівської Аравії** (2020–2022).'
+        - 'CRM для міжнародної **фінтех/брокерської** компанії (2020–2023).'
+        - 'Впровадження першої фази для компанії з **управління нерухомістю** у **Великій Британії** (2023–2024).'
+        - 'Підтримка та розробка для **роздрібної** мережі в **Нідерландах** і компанії з **ветеринарної фармацевтики** у **Франції**; етап discovery для банку в Румунії (2023).'
+        - 'Адміністрував GitLab-сервер і автоматизацію CI/CD.'
+      end: 2025-02
+    -
+      employer: 'Центр кібербезпеки, Міністерство оборони України'
+      url: 'http://www.mil.gov.ua/ukbs/'
+      position: 'Старший офіцер з кібербезпеки інформаційних систем'
+      summary: 'Відповідав за інтеграцію SIEM-систем з API Центру кібербезпеки (який я розробив). Забезпечував повний цикл CI/CD для рішень, зокрема з використанням Docker.'
+      start: 2015-02
+      keywords:
+        - Angular
+        - 'NET Core'
+        - 'C#'
+        - Веб-розробка
+        - Docker
+        - CI/CD
+        - PWA
+      highlights:
+        - 'Був у команді, що розробила реалізацію **SIP-сервера** для захищених мереж МО, яка використовується й нині.'
+        - 'Розробив і впровадив **API Центру кібербезпеки** на стеку Angular та NET Core для структурованого та централізованого управління.'
+        - 'Відповідав за безперервну інтеграцію та розробку **API Центру кібербезпеки** і підтримку **Docker**.'
+        - 'Адміністрував GitLab-сервер і автоматизацію CI/CD у Центрі кібербезпеки загалом.'
+        - 'Брав участь у міжнародних навчаннях (Ambermist 2019, Вільнюс, Литва; CWIX 2018, Бидгощ, Польща).'
+        - 'Закінчив Naval Postgraduate School, Монтерей, Каліфорнія, США. Програма: 257.'
+      end: 2020-02
+education:
+  summary: 'Комп’ютерні науки та автоматизовані системи управління'
+  level: degree
+  degree: Магістр
+  history:
+    -
+      institution: 'Військовий інститут телекомунікацій та інформатизації імені Героїв Крут (колишній КПІ)'
+      title: Магістр
+      url: 'http://viti.edu.ua'
+      start: 2010-09
+      end: 2015-02
+      grade: B
+      summary: 'Закінчив Військовий інститут телекомунікацій та інформатизації взимку 2015 року. У дипломному проєкті розробив віртуальний симулятор сучасної радіостанції з використанням технологій WebRTC та WebGL, який і нині використовується студентами в навчальному процесі.'
+      curriculum:
+        - 'Алгоритми та структури даних'
+        - Оптимізація
+        - C
+        - C++
+        - Java
+        - HTTP
+        - TCP/IP
+        - Javascript
+    -
+      institution: 'Naval Postgraduate School, Монтерей, Каліфорнія, США'
+      title: 'Без диплома'
+      url: 'https://nps.edu'
+      start: 2018-06
+      end: 2019-06
+      grade: B
+      summary: 'Отримав сертифікат післядипломної освіти, що дає ґрунтовну базу знань і навичок із захисту, атаки та експлуатації комп’ютерних мереж, а також глибоке розуміння роботи в реальних операційних ситуаціях у сфері кібербезпеки.'
+      curriculum:
+        - 'Безпечне управління системами'
+        - 'Мережева безпека'
+        - 'Вразливості мереж і зниження ризиків'
+        - 'Вступ до комп’ютерної безпеки'
+        - 'Аналіз мережевого трафіку'
+        - 'Комп’ютерна криміналістика'
+    -
+      institution: 'NATO School, Обераммергау, Німеччина'
+      title: Сертифікат
+      url: 'https://nps.edu'
+      start: 2016-04
+      end: 2016-06
+      grade: B
+      summary: 'Успішно завершив курс M6-109 Network Vulnerability Assessment & Risk Mitigation, наприкінці якого склав іспит **Certified Ethical Hacker**.'
+      curriculum:
+        - 'Оцінка вразливостей'
+        - 'Зниження ризиків'
+skills:
+  sets:
+    -
+      name: 'Платформа Creatio'
+      level: advanced
+      skills:
+        - 'Freedom UI'
+        - 'Classic UI (ExtJS)'
+        - 'Бізнес-процеси (BPMN)'
+        - Creatio.ai
+        - 'Пакети та SDLC'
+        - Інтеграції
+        - 'Діагностика продуктивності'
+    -
+      name: Лідерство
+      level: advanced
+      skills:
+        - 'Керівництво командою'
+        - Менторинг
+        - 'Планування спринтів'
+        - 'Технічний консалтинг'
+        - 'Архітектура рішень'
+        - 'Оцінка проєктів'
+    -
+      name: Веб-розробка
+      level: advanced
+      skills:
+        - 'C#'
+        - 'NET Core'
+        - Angular
+        - JS/ES6+
+        - HTML5
+        - CSS/SCSS
+        - 'REST API'
+        - PWA
+    -
+      name: 'DevOps і дані'
+      level: intermediate
+      skills:
+        - 'GitLab CI'
+        - 'Docker, compose, swarm'
+        - Kubernetes
+        - CI/CD
+        - 'Microsoft SQL Server'
+        - PostgreSQL
+        - 'Oracle DB'
+        - IIS
+    -
+      name: Кібербезпека
+      level: intermediate
+      skills:
+        - 'Основи мереж на базі TCP/IP'
+        - 'Аналіз трафіку на рівні пакетів'
+        - 'Типи та методологія фільтрації трафіку'
+    -
+      name: 'Розробка з використанням ШІ'
+      level: intermediate
+      skills:
+        - 'Claude Code'
+        - 'Плагіни та скіли'
+        - Creatio.ai
+  list: []
+samples:
+  -
+    title: 'Kanban-компонент для Creatio'
+    date: 2026-08
+    summary: 'Вебкомпонент на Angular 17, вбудований у сторінки Creatio Freedom UI як мікрофронтенд (Module Federation, Shadow DOM). Провідний розробник.'
+    highlights:
+      - 'Дошка з drag-and-drop для будь-якого списку Creatio: налаштовувані колонки, ручне та автоматичне згортання порожніх колонок, статусні мітки в кольорах картки.'
+      - 'Оновлення в реальному часі при додаванні записів, вибір виконавця з посторінковим завантаженням, локалізація англійською та українською.'
+      - 'Тести на Jest із покриттям, збірка та розгортання пакета Creatio через **clio**, робота через merge request у GitLab.'
+  -
+    title: 'capy: маркетплейс плагінів Claude Code'
+    date: 2026-08
+    summary: 'Внутрішній маркетплейс плагінів Claude Code для команди Solution Advisors. Автор і мейнтейнер.'
+    highlights:
+      - '**capy-case-kit**: отримує звернення підтримки з work.creatio.com через OData (лише читання) у локальний знімок, аналізує його та готує стислий бриф.'
+      - '**capy-kb**: завантажує базу знань проєкту (спільні стандарти, опис проєкту, поточний напрям) у кожну сесію та записує рішення назад.'
+      - '**capy-standards**: спільні правила для агентів, що працюють із середовищами Creatio, а також для гілкування й релізів репозиторіїв компонентів; кожен плагін випускається окремо через GitLab CI.'
+  -
+    title: 'Плагін для ШІ-оцінки проєктів'
+    date: 2026-08
+    summary: 'Брав участь у розробці плагіна Claude Code, який перетворює вхідні вимоги на структуровану оцінку трудовитрат в Excel для проєктів Creatio (CRM/no-code та ШІ-агенти).'
+  -
+    title: 'Telegram Mini App на TON'
+    date: 2023-01
+    summary: 'Telegram Mini App на блокчейні TON, 2023–2024. Основний фронтенд-розробник (~570 комітів).'
+    highlights:
+      - 'Angular, Angular Material та локалізація на Transloco; нескінченна прокрутка, QR-коди та анімований інтерфейс, адаптований під Telegram web view.'
+      - 'Брав участь у розробці бекенду на Go та адмін-панелі; зображення роздаються з S3-сумісного CDN.'
+  -
+    title: 'API Центру кібербезпеки'
+    date: 2019-01
+    summary: 'Система структурованого та централізованого управління для Центру кібербезпеки Міністерства оборони на Angular та NET Core.'
+    highlights:
+      - 'Інтеграція з SIEM-системами.'
+      - 'Контейнеризація в Docker, постачання через GitLab CI/CD.'
+  -
+    title: sweetskin.kiev.ua
+    url: 'https://github.com/orangeeez/sweetskin'
+    date: 2019-10
+    summary: 'Прогресивний вебзастосунок (PWA) для київського бізнесу: Angular 8, Angular Material та Flex Layout, service workers для роботи офлайн, бекенд на Firebase (AngularFire).'
+  -
+    title: Boards
+    url: 'https://github.com/orangeeez?tab=repositories&q=topic%3Aboards'
+    date: 2019-01
+    summary: 'Односторінковий застосунок на Angular та Laravel, фриланс-проєкт за [специфікацією замовника](https://1drv.ms/b/s!ApXwf6UyDzJahzjtEn7-oWxwppFS).'
+  -
+    title: 'UAF-SIP Server'
+    date: 2016-01
+    summary: 'SIP-сервер, що реалізує RFC 3261, розроблений для захищених мереж Міністерства оборони; використовується й нині.'
+  -
+    title: en4fun
+    url: 'https://github.com/orangeeez/en4fun'
+    date: 2016-08
+    summary: 'Мобільний застосунок на Ionic/Angular для приватних шкіл англійської мови з API відмінювання слів на C# ([word-conjuctor-api](https://github.com/orangeeez/word-conjuctor-api)); вхід через Facebook та уроки з YouTube.'
+  -
+    title: Blindating
+    url: 'https://github.com/orangeeez/blindating'
+    date: 2016-04
+    summary: 'Вебзастосунок для відеознайомств на WebRTC із власним сигнальним сервером; постачається як Docker-образи застосунку та SQL Server 2016.'
+reading:
+  -
+    title: 'Документація Claude Code та блог Anthropic Engineering'
+    flavor: website
+    url: 'https://code.claude.com/docs/en/overview'
+    summary: 'Плагіни, скіли, субагенти та хуки; основа для ШІ-інструментів, які я створюю для команди.'
+  -
+    title: 'Microsoft Learn: .NET і SQL Server'
+    flavor: website
+    url: 'https://learn.microsoft.com/dotnet/'
+    summary: 'Довідник з C#/.NET, ASP.NET Core та SQL Server для бекенд-розробки на Creatio.'
+  -
+    title: 'Angular Blog'
+    flavor: website
+    url: 'https://blog.angular.dev/'
+    summary: 'Нотатки до релізів і статті команди Angular.'
+  -
+    title: 'Розсилка JavaScript Weekly'
+    flavor: website
+    url: 'https://javascriptweekly.com/'
+    summary: 'Щотижневий дайджест новин, бібліотек і статей про JavaScript і TypeScript.'
+  -
+    title: 'Розсилка Frontend Focus'
+    flavor: website
+    url: 'https://frontendfoc.us/'
+    summary: 'Щотижневий огляд HTML, CSS, браузерних API, продуктивності та доступності.'
+  -
+    title: Medium
+    flavor: website
+    url: 'https://medium.com/'
+    summary: 'Передплатник: статті про розробку програмного забезпечення.'
+  -
+    title: '«Кульбабове вино»'
+    flavor: book
+    author: 'Рей Бредбері'
+    summary: 'Роман про одне літо дорослішання.'
+recognition:
+  -
+    flavor: certificate
+    from: 'Creatio Academy'
+    title: 'Сертифікація Creatio.ai'
+    event: 'Сертифікація Creatio.ai'
+    url: 'https://academy.creatio.com/'
+    date: 2026-04
+    summary: 'Сертифікований з Creatio.ai — ШІ-складової платформи Creatio (результат 92%).'
+  -
+    flavor: certificate
+    from: 'EC Council'
+    title: 'Certified Ethical Hacker (CEH)'
+    event: 'Certified Ethical Hacker Certification'
+    url: 'https://www.eccouncil.org/programs/certified-ethical-hacker-ceh/'
+    date: '2018'
+    summary: 'Certified Ethical Hacker — фахівець, який уміє шукати слабкі місця та вразливості в цільових системах і використовує ті самі знання та інструменти, що й зловмисник, але в законний і легітимний спосіб.'
+languages:
+  -
+    language: Англійська
+    level: вільно
+  -
+    language: Російська
+    level: рідна
+  -
+    language: Українська
+    level: рідна
+interests:
+  -
+    name: Футбол
+    summary: 'Пристрасний футбольний уболівальник, особливо захоплююся талантом Мессі.'
+    keywords:
+      - Barcelona
+      - FC
+      - 'La Liga'
+  -
+    name: Подорожі
+    summary: 'Живи без відмовок і подорожуй без жалю.'
+    keywords:
+      - Travelocity
+      - Vacation
+      - Trip
